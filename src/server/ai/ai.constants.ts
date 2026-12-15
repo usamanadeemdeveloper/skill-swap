@@ -14,6 +14,8 @@ export const TASK_PROVIDERS = {
 export const AI_LIMITS = {
   steps: 6,
   outputTokens: 1500,
+  // Low, because answers repeat live data and should not be creative.
+  assistantTemperature: 0.2,
   draftTimeoutMs: 40_000,
   firstChoiceTimeoutMs: 12_000,
 } as const;

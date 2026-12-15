@@ -22,6 +22,7 @@ export async function streamAssistantReply({ messages }: AssistantRequest, user:
   const tools = createAssistantTools(user);
   const result = streamText({
     model: getModel("assistant"),
+    temperature: AI_LIMITS.assistantTemperature,
     instructions: ASSISTANT_INSTRUCTIONS,
     messages: await convertToModelMessages(messages as unknown as UIMessage[], { tools }),
     tools,
