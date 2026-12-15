@@ -332,8 +332,8 @@ src/app/
 ### Phase 7: Submission
 - [x] Type check, lint and production build pass
 - [x] Manual check of every feature, including the acceptance scenario
-- [ ] API response times measured against 500 ms
-- [ ] Security check: RLS, secrets and rate limits
+- [x] API response times measured against 500 ms
+- [x] Security check: RLS, secrets and rate limits
 - [x] `README.md` and `docs/api-reference.md` complete
 - [x] Repository on GitHub and accessible to judges
 - [ ] Final deployment checked
