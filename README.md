@@ -6,6 +6,8 @@ SkillSwap is a marketplace where university students exchange skills with each o
 
 Built for the AIRICE '26 Vibe Coding Challenge.
 
+**Live app:** https://codewards-skill-swap.vercel.app
+
 ## Demo video
 
 [`docs/demo.mp4`](docs/demo.mp4) shows the working app and its main features in three and a half minutes.

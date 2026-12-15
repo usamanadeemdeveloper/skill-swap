@@ -308,7 +308,7 @@ src/app/
 - [x] M5 Exchange requests
 - [x] M6 Exchange dashboard
 - [x] M7 Responsive and accessibility check on every screen
-- [ ] First deployment
+- [x] First deployment
 
 ### Phase 4: AI
 - [x] Gemini and Groq setup, task mapping, fallback and streaming
@@ -367,6 +367,6 @@ src/app/
 | 2026-12-15 | Role-based access with one super admin | Owner's choice; only the super admin manages admins |
 | 2026-12-15 | Gmail app password for email | No domain, and Resend needs one to email other people |
 | 2026-12-15 | Gemini 3.5 Flash Lite | The newest Flash model was overloaded, and Lite answers in about a second |
-| 2026-12-15 | Run locally for judging | The owner's Vercel account is blocked by its usage limits |
+| 2026-12-15 | Deploy from a second Vercel account | The first account is blocked by its usage limits |
 | 2026-12-15 | No automated tests | Owner's choice; features are checked by hand |
 | 2026-12-15 | Agent actions need confirmation | The user stays in control of what is saved or sent |
