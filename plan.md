@@ -122,6 +122,8 @@ Server Component  /
 - Pages in `app/` only compose feature components.
 - Server Components by default. Use `"use client"` only where interaction needs it.
 - Every data view has loading, empty and error states.
+- Every page that loads data has a `loading.tsx` with a shadcn `Skeleton` matching its layout. A top progress bar shows navigation, and buttons show a spinner while saving.
+- Light and dark mode through `next-themes`, following the device by default.
 
 ### Folder structure
 
@@ -172,7 +174,7 @@ src/app/
   (user)/               dashboard, profile, marketplace, matches, exchanges, assistant
                         App navigation and user menu
   (admin)/admin/        Overview, students, skills, categories, reviews
-                        Admin sidebar
+                        Admin navigation
   api/                  Route handlers, with admin endpoints in api/admin/
 ```
 
@@ -281,31 +283,31 @@ src/app/
 - [x] **GATE:** owner approves the ERD
 - [x] `docs/backend-design.md` with diagram
 - [x] `docs/project-architecture.md`
-- [ ] **GATE:** owner approves the backend design
+- [x] **GATE:** owner approves the backend design
 
 ### Phase 2: Foundation
-- [ ] Git repository and Next.js project with pnpm
-- [ ] TypeScript, ESLint, Prettier and folder structure
-- [ ] Environment validation and `.env.example`
-- [ ] Next.js configuration, security headers and `proxy.ts`
-- [ ] Logger, typed errors, route handler, action wrapper and response format
-- [ ] Rate limiter
-- [ ] Supabase clients and generic service
-- [ ] Migrations, RLS, generated types and sample data
-- [ ] shadcn/ui set up with its CLI
-- [ ] Design system, themes and central toasts
-- [ ] Route groups and layouts: public, auth, user and admin
-- [ ] First version of `README.md`
+- [x] Git repository and Next.js project with pnpm
+- [x] TypeScript, ESLint, Prettier and folder structure
+- [x] Environment validation and `.env.example`
+- [x] Next.js configuration, security headers and `proxy.ts`
+- [x] Logger, typed errors, route handler, action wrapper and response format
+- [x] Rate limiter
+- [x] Supabase clients and generic service
+- [x] Migrations, RLS, generated types and sample data
+- [x] shadcn/ui set up with its CLI
+- [x] Design system, themes and central toasts
+- [x] Route groups and layouts: public, auth, user and admin
+- [x] First version of `README.md`
 
 ### Phase 3: Mandatory features
 - [ ] A1 Accounts: email with Turnstile, and Google
-- [ ] M1 Student profile
-- [ ] M2 Skill marketplace
-- [ ] M3 Search and filter
-- [ ] M4 Skill matching
-- [ ] M5 Exchange requests
-- [ ] M6 Exchange dashboard
-- [ ] M7 Responsive and accessibility check on every screen
+- [x] M1 Student profile
+- [x] M2 Skill marketplace
+- [x] M3 Search and filter
+- [x] M4 Skill matching
+- [x] M5 Exchange requests
+- [x] M6 Exchange dashboard
+- [x] M7 Responsive and accessibility check on every screen
 - [ ] First deployment
 
 ### Phase 4: AI
@@ -346,7 +348,6 @@ src/app/
 | How much time is left, and what is the exact deadline? | Now | Follow the phase order |
 | Are the Supabase, Vercel, Gemini and Groq keys ready? Turnstile is ready. | Phase 2 | Owner is preparing them |
 | Can email confirmation be on, sent through our own email sender? | Before launch | Yes. It prevents account sharing with Google sign-in |
-| Which email sender: a domain for Resend, or a Gmail app password? | Phase 5 | None chosen |
 | Name, colours and theme? | Phase 2 | SkillSwap, light and dark |
 
 ## 9. Decisions
@@ -364,5 +365,6 @@ src/app/
 | 2026-12-15 | No Upstash, TanStack Query or other caching | Owner's choice; PostgreSQL handles rate limits |
 | 2026-12-15 | Email and Google sign-in | Owner's choice |
 | 2026-12-15 | Role-based access with one super admin | Owner's choice; only the super admin manages admins |
+| 2026-12-15 | Gmail app password for email | No domain, and Resend needs one to email other people |
 | 2026-12-15 | No automated tests | Owner's choice; features are checked by hand |
 | 2026-12-15 | Agent actions need confirmation | The user stays in control of what is saved or sent |

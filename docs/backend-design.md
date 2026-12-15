@@ -1,6 +1,6 @@
 # Backend Design
 
-Status: **awaiting owner approval**. Tables are described in [database-design.md](./database-design.md).
+Status: **approved**. Tables are described in [database-design.md](./database-design.md).
 
 ## 1. Overview
 

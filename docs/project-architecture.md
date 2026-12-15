@@ -56,7 +56,7 @@ src/server/
 | `(public)` | Everyone | Header and footer |
 | `(auth)` | Signed-out visitors | Centred card |
 | `(user)` | Signed-in students | App navigation |
-| `(admin)/admin` | Admins and the super admin | Admin sidebar |
+| `(admin)/admin` | Admins and the super admin | Admin navigation |
 
 ## 5. Adding a feature
 
