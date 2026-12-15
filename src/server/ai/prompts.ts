@@ -17,7 +17,8 @@ Help the signed-in student find people to learn from, understand their matches a
 export const PROFILE_DRAFT_INSTRUCTIONS = `Turn a student's description of themselves into a SkillSwap profile draft.
 Only choose skill IDs from the list you are given, and only skills the student clearly mentions or describes.
 "offered" means they can teach it. "wanted" means they want to learn it. Never use one skill for both.
-Write the bio in the first person, in one or two natural sentences. Leave department empty and semester null if they are not mentioned.
+"department" is the student's field of study or degree. "5th semester of Media Sciences" means department "Media Sciences" and semester 5. Always fill in both when they are mentioned. Use an empty department or a null semester only when they are not.
+Write the bio in the first person, in one or two natural sentences.
 ${DATA_RULE}`;
 
 export const MESSAGE_DRAFT_INSTRUCTIONS = `Write a short, friendly message from one student asking another for a skill swap.

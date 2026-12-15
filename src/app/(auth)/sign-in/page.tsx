@@ -5,6 +5,7 @@ import { NEXT_PARAM, ROUTES } from "@/constants/routes.constants";
 import { AuthCard } from "@/features/auth/components/auth-card";
 import { SignInForm } from "@/features/auth/components/sign-in-form";
 import { AUTH_MESSAGES } from "@/features/auth/constants/auth-messages.constants";
+import { isDemoEnabled } from "@/server/services/demo.service";
 import { getSafeRedirect } from "@/utils/safe-redirect";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -26,7 +27,7 @@ export default async function SignInPage({ searchParams }: PageProps<"/sign-in">
           <AlertDescription>{AUTH_MESSAGES.callbackFailed}</AlertDescription>
         </Alert>
       )}
-      <SignInForm redirectTo={redirectTo} />
+      <SignInForm redirectTo={redirectTo} isDemoEnabled={isDemoEnabled()} />
     </AuthCard>
   );
 }

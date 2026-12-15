@@ -26,6 +26,7 @@ export function RequestPreview({ request }: { request: PreparedRequest }) {
           <SkillBadge kind="offered">You teach {request.teach.name}</SkillBadge>
         </div>
         <Textarea
+          name="request-message"
           aria-label="Message"
           rows={4}
           maxLength={EXCHANGE_MESSAGE_MAX}

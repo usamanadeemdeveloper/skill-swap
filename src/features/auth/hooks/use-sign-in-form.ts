@@ -2,7 +2,7 @@
 
 import { useRouter } from "@bprogress/next/app";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 
 import { signInAction } from "@/features/auth/actions/sign-in.action";
 import { AUTH_MESSAGES } from "@/features/auth/constants/auth-messages.constants";
@@ -10,6 +10,7 @@ import { signInSchema, type SignInInput } from "@/features/auth/schemas/auth.sch
 import { useServerAction } from "@/hooks/use-server-action";
 
 import { useCaptcha } from "./use-captcha";
+import { useDemoSignIn } from "./use-demo-sign-in";
 
 export function useSignInForm(redirectTo: string) {
   const router = useRouter();
@@ -26,5 +27,8 @@ export function useSignInForm(redirectTo: string) {
     onError: resetCaptcha,
   });
 
-  return { form, captcha, isPending, onSubmit: form.handleSubmit(execute) };
+  const captchaToken = useWatch({ control: form.control, name: "captchaToken" });
+  const demo = useDemoSignIn({ redirectTo, captchaToken, onError: resetCaptcha });
+
+  return { form, captcha, demo, isPending, onSubmit: form.handleSubmit(execute) };
 }

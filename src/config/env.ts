@@ -11,6 +11,7 @@ export const env = createEnv({
     SMTP_PORT: z.coerce.number().int().positive().default(465),
     SMTP_USER: z.string().min(1).optional(),
     SMTP_PASSWORD: z.string().min(1).optional(),
+    DEMO_PASSWORD: z.string().min(8).optional(),
     EMAIL_FROM: z.string().min(1).optional(),
   },
   client: {

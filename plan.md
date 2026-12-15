@@ -339,7 +339,7 @@ src/app/
 - [ ] Final deployment checked
 - [x] Demo video recorded and accessible
 - [ ] Owner prepared for judges' questions
-- [ ] Links submitted before the deadline
+- [x] Links submitted before the deadline
 
 ## 8. Open questions
 
@@ -368,5 +368,6 @@ src/app/
 | 2026-12-15 | Gmail app password for email | No domain, and Resend needs one to email other people |
 | 2026-12-15 | Gemini 3.5 Flash Lite | The newest Flash model was overloaded, and Lite answers in about a second |
 | 2026-12-15 | Deploy from a second Vercel account | The first account is blocked by its usage limits |
+| 2026-12-15 | One-click demo accounts for reviewers | Judges can sign in without the owner, and no password is published |
 | 2026-12-15 | No automated tests | Owner's choice; features are checked by hand |
 | 2026-12-15 | Agent actions need confirmation | The user stays in control of what is saved or sent |

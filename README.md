@@ -10,7 +10,7 @@ Built for the AIRICE '26 Vibe Coding Challenge.
 
 ## Demo video
 
-[`docs/demo.mp4`](docs/demo.mp4) shows the working app and its main features in three and a half minutes.
+[`docs/demo.mp4`](docs/demo.mp4) shows the working app and its main features in under five minutes.
 
 ![SkillSwap landing page](docs/screenshot-landing.png)
 
@@ -40,6 +40,23 @@ Built for the AIRICE '26 Vibe Coding Challenge.
 ## Technology
 
 Next.js 16, React 19, TypeScript, Tailwind CSS, shadcn/ui, Supabase (PostgreSQL, Auth, Realtime), Vercel AI SDK, Zod and Cloudflare Turnstile.
+
+## Review it in two minutes
+
+No installation or account needed.
+
+1. Open https://codewards-skill-swap.vercel.app/sign-in
+2. Complete the security check, then choose a demo account:
+
+| Button | What you can do |
+| --- | --- |
+| **Ayesha** | Teaches Graphic Designing, wants Python Programming |
+| **Bilal** | Teaches Python Programming, wants Graphic Designing |
+| **Admin** | Opens the admin panel: statistics, students, skills, categories and reviews |
+
+To see both sides of a swap, open Ayesha in a normal window and Bilal in a private window. Then follow [Try the main features](#try-the-main-features).
+
+The demo accounts are fictional and shared, so you may see another reviewer's requests. The demo admin is a normal admin. Only the private super admin can appoint or remove admins.
 
 ## Run it yourself
 
@@ -77,7 +94,7 @@ The first start downloads Supabase, so it can take a few minutes. It also create
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key printed by `supabase start` |
 | `SUPABASE_SECRET_KEY` | The secret key printed by `supabase start` |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | `1x00000000000000000000AA` (Cloudflare's public test key) |
-| `DEMO_PASSWORD` | Any password with at least 8 characters. You will sign in with it |
+| `DEMO_PASSWORD` | Any password with at least 8 characters. It also turns on the demo buttons |
 | `SUPER_ADMIN_EMAIL` | Any address, such as `admin@example.com` |
 | `GOOGLE_GENERATIVE_AI_API_KEY`, `GROQ_API_KEY` | Optional, for the AI features. Both have free keys: [Gemini](https://aistudio.google.com), [Groq](https://console.groq.com) |
 | `SMTP_*`, `EMAIL_FROM` | Optional, for email notifications |
@@ -95,7 +112,7 @@ Open http://localhost:3000.
 
 ## Try the main features
 
-These fictional students are ready to use. They all share the `DEMO_PASSWORD` you chose.
+Use the demo buttons on the sign-in page, or sign in with these addresses and the `DEMO_PASSWORD` you chose.
 
 | Sign in as | Teaches | Wants to learn |
 | --- | --- | --- |
@@ -125,7 +142,7 @@ pnpm setup:super-admin
 | --- | --- |
 | `supabase start` fails | Check that Docker Desktop is running |
 | "Invalid environment variables" | A required value is missing in `.env.local`. Restart `pnpm dev` after changing it |
-| Demo sign-in fails | The password is the one set when `pnpm setup:demo` first ran. Run `supabase db reset`, then `pnpm setup:demo` again |
+| Demo sign-in fails | Run `pnpm setup:demo` again. It resets the demo accounts to your current `DEMO_PASSWORD` |
 | "AI features aren't switched on yet" | Add a Gemini or Groq key, then restart |
 | Google sign-in fails locally | It only works with a hosted Supabase project that has Google enabled. Use email locally |
 
@@ -134,7 +151,7 @@ pnpm setup:super-admin
 1. Run `supabase link --project-ref <your-project>`, then `supabase db push`.
 2. Copy the URL and keys from Project Settings > API Keys into `.env.local`.
 3. Under Authentication, add your Turnstile secret key in Attack Protection, enable Google, and set the Site URL and the `/auth/callback` redirect URL.
-4. To deploy, import the repository into a Next.js host and add the same variables, except `SUPER_ADMIN_EMAIL` and `DEMO_PASSWORD`. Set `NEXT_PUBLIC_APP_URL` to the live address.
+4. To deploy, import the repository into a Next.js host and add the same variables, except `SUPER_ADMIN_EMAIL`. Leave out `DEMO_PASSWORD` too if you don't want public demo accounts. Set `NEXT_PUBLIC_APP_URL` to the live address.
 
 ## Commands
 

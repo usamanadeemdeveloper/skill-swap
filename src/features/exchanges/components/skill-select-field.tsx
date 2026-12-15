@@ -14,7 +14,7 @@ export function SkillSelectField({ id, label, skills, value, onChange }: SkillSe
   return (
     <Field>
       <FieldLabel htmlFor={id}>{label}</FieldLabel>
-      <Select value={value} onValueChange={onChange}>
+      <Select name={id} value={value} onValueChange={onChange}>
         <SelectTrigger id={id} className="w-full">
           <SelectValue />
         </SelectTrigger>

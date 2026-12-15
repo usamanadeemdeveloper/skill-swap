@@ -24,7 +24,7 @@ export function SentenceSelect({ id, label, skills, value, onChange }: SentenceS
       <label htmlFor={id} className="text-sm text-board-muted">
         {label}
       </label>
-      <Select value={value} onValueChange={onChange}>
+      <Select name={id} value={value} onValueChange={onChange}>
         <SelectTrigger
           id={id}
           className="w-full border-board-foreground/30 bg-board-foreground/5 px-3 text-base font-medium data-[size=default]:h-12 dark:bg-board-foreground/5"

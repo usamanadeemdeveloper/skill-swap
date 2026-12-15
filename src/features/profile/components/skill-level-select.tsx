@@ -6,7 +6,7 @@ type SkillLevelSelectProps = { skillName: string; value: SkillLevel; onChange: (
 
 export function SkillLevelSelect({ skillName, value, onChange }: SkillLevelSelectProps) {
   return (
-    <Select value={value} onValueChange={(level) => onChange(level as SkillLevel)}>
+    <Select name={`level-${skillName}`} value={value} onValueChange={(level) => onChange(level as SkillLevel)}>
       <SelectTrigger size="sm" className="w-32" aria-label={`Your level in ${skillName}`}>
         <SelectValue />
       </SelectTrigger>

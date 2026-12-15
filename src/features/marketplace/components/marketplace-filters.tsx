@@ -18,6 +18,7 @@ export function MarketplaceFilters({ categories }: { categories: Category[] }) {
       <InputGroup className="sm:max-w-sm">
         <InputGroupInput
           type="search"
+          name="search"
           aria-label="Search by skill or student name"
           placeholder="Search by skill or name"
           maxLength={SEARCH_MAX_LENGTH}
@@ -26,7 +27,7 @@ export function MarketplaceFilters({ categories }: { categories: Category[] }) {
         />
         <InputGroupAddon>{isLoading ? <Spinner /> : <Search />}</InputGroupAddon>
       </InputGroup>
-      <Select value={filters.category || ALL_CATEGORIES} onValueChange={changeCategory}>
+      <Select name="category" value={filters.category || ALL_CATEGORIES} onValueChange={changeCategory}>
         <SelectTrigger className="w-full sm:w-52" aria-label="Category">
           <SelectValue />
         </SelectTrigger>

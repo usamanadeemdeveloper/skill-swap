@@ -64,6 +64,8 @@ export function ChatRoom({ exchangeId, userId, memberNames, initialMessages }: C
       <CardFooter>
         <form onSubmit={chat.send} className="flex w-full gap-2">
           <Input
+            name="message"
+            autoComplete="off"
             aria-label="Message"
             placeholder="Write a message"
             className="h-10"

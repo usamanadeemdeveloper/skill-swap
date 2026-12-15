@@ -15,12 +15,13 @@ export function CatalogueForms({ categories }: { categories: Category[] }) {
       <form onSubmit={skill.onSubmit} className="space-y-3 rounded-xl border bg-card p-4">
         <h2 className="font-semibold">Add a skill</h2>
         <Input
+          name="skill-name"
           aria-label="Skill name"
           placeholder="Skill name"
           value={skill.name}
           onChange={(event) => skill.setName(event.target.value)}
         />
-        <Select value={skill.categoryId} onValueChange={skill.setCategoryId}>
+        <Select name="skill-category" value={skill.categoryId} onValueChange={skill.setCategoryId}>
           <SelectTrigger className="w-full" aria-label="Category">
             <SelectValue placeholder="Choose a category" />
           </SelectTrigger>
@@ -38,6 +39,7 @@ export function CatalogueForms({ categories }: { categories: Category[] }) {
       <form onSubmit={category.onSubmit} className="space-y-3 rounded-xl border bg-card p-4">
         <h2 className="font-semibold">Add a category</h2>
         <Input
+          name="category-name"
           aria-label="Category name"
           placeholder="Category name"
           value={category.name}

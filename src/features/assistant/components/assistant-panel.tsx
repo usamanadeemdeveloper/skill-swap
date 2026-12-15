@@ -52,6 +52,8 @@ export function AssistantPanel() {
       <div className="sticky bottom-4 space-y-2">
         <form onSubmit={assistant.onSubmit} className="flex gap-2 rounded-xl border bg-card p-2 shadow-lg">
           <Input
+            name="question"
+            autoComplete="off"
             aria-label="Ask the assistant"
             placeholder="Ask about skills, matches or your exchanges"
             className="h-10 border-0 bg-transparent text-base shadow-none focus-visible:ring-0 dark:bg-transparent"

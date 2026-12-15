@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { DEMO_ACCOUNT_KEYS } from "@/constants/demo.constants";
+
 const email = z.email("Enter a valid email address.").trim().toLowerCase();
 const captchaToken = z.string().min(1, "Please complete the security check.");
 
@@ -16,8 +18,10 @@ export const signUpSchema = z.object({
   captchaToken,
 });
 
+export const demoSignInSchema = z.object({ account: z.enum(DEMO_ACCOUNT_KEYS), captchaToken });
 export const googleSignInSchema = z.object({ next: z.string().max(500).optional() });
 export const signOutSchema = z.object({});
 
 export type SignInInput = z.infer<typeof signInSchema>;
+export type DemoSignInInput = z.infer<typeof demoSignInSchema>;
 export type SignUpInput = z.infer<typeof signUpSchema>;

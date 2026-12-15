@@ -45,6 +45,7 @@ export function ReviewForm({ lessonId, teacherName }: { lessonId: string; teache
         </div>
         <FieldError>{form.ratingError}</FieldError>
         <Textarea
+          name="comment"
           aria-label="Comment"
           placeholder="What went well? This is optional."
           rows={3}

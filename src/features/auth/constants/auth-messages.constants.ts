@@ -8,5 +8,6 @@ export const AUTH_MESSAGES = {
   signUpFailed: "We couldn't create this account. If you already have one, sign in instead.",
   captchaFailed: "The security check didn't work. Please try it again.",
   googleFailed: "Google sign-in isn't available right now. Please use your email instead.",
+  demoUnavailable: "Demo accounts aren't available here.",
   callbackFailed: "That sign-in link didn't work or has expired. Please try again.",
 } as const;

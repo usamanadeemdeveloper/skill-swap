@@ -6,9 +6,12 @@ import { FieldGroup } from "@/components/ui/field";
 import { useSignInForm } from "@/features/auth/hooks/use-sign-in-form";
 
 import { CaptchaField } from "./captcha-field";
+import { DemoSignIn } from "./demo-sign-in";
 
-export function SignInForm({ redirectTo }: { redirectTo: string }) {
-  const { form, captcha, isPending, onSubmit } = useSignInForm(redirectTo);
+type Props = { redirectTo: string; isDemoEnabled: boolean };
+
+export function SignInForm({ redirectTo, isDemoEnabled }: Props) {
+  const { form, captcha, demo, isPending, onSubmit } = useSignInForm(redirectTo);
   const { errors } = form.formState;
 
   return (
@@ -34,6 +37,7 @@ export function SignInForm({ redirectTo }: { redirectTo: string }) {
         <SubmitButton size="lg" isPending={isPending}>
           Sign in
         </SubmitButton>
+        {isDemoEnabled && <DemoSignIn isDisabled={demo.isDisabled} onSelect={demo.signInAs} />}
       </FieldGroup>
     </form>
   );

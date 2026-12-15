@@ -14,7 +14,7 @@ export function SemesterField({ control }: { control: Control<ProfileFormValues,
   return (
     <Field data-invalid={fieldState.invalid}>
       <FieldLabel htmlFor="semester">Semester</FieldLabel>
-      <Select value={value?.toString() ?? ""} onValueChange={(next) => onChange(Number(next))}>
+      <Select name="semester" value={value?.toString() ?? ""} onValueChange={(next) => onChange(Number(next))}>
         <SelectTrigger id="semester" ref={ref} aria-invalid={fieldState.invalid} className="w-full">
           <SelectValue placeholder="Choose one" />
         </SelectTrigger>
