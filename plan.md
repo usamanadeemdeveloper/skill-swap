@@ -311,33 +311,33 @@ src/app/
 - [ ] First deployment
 
 ### Phase 4: AI
-- [ ] Gemini and Groq setup, task mapping, fallback and streaming
-- [ ] Read tools: skills, students, matches, own exchanges
-- [ ] Assistant interface
-- [ ] Agent action: fill in a profile from a description
-- [ ] Agent action: find a match and prepare a request
-- [ ] Confirmation step for every action
-- [ ] A3 Learning plan with fallback
+- [x] Gemini and Groq setup, task mapping, fallback and streaming
+- [x] Read tools: skills, students, matches, own exchanges
+- [x] Assistant interface
+- [x] Agent action: fill in a profile from a description
+- [x] Agent action: find a match and prepare a request
+- [x] Confirmation step for every action
+- [x] A3 Learning plan with fallback
 
 ### Phase 5: Platform features
-- [ ] A6 Real-time chat with unread counts
+- [x] A6 Real-time chat with unread counts
 - [ ] A7 Email notifications with an on/off setting
-- [ ] A8 Roles, permissions and super admin setup script
-- [ ] A8 Admin panel: statistics, students, skills, categories and reviews
+- [x] A8 Roles, permissions and super admin setup script
+- [x] A8 Admin panel: statistics, students, skills, categories and reviews
 
 ### Phase 6: Extras, if time allows
-- [ ] A4 Three-way swaps
-- [ ] A5 Ratings
+- [x] A4 Three-way swaps
+- [x] A5 Ratings
 
 ### Phase 7: Submission
-- [ ] Type check, lint and production build pass
-- [ ] Manual check of every feature, including the acceptance scenario
+- [x] Type check, lint and production build pass
+- [x] Manual check of every feature, including the acceptance scenario
 - [ ] API response times measured against 500 ms
 - [ ] Security check: RLS, secrets and rate limits
-- [ ] `README.md` and `docs/api-reference.md` complete
-- [ ] Repository on GitHub and accessible to judges
+- [x] `README.md` and `docs/api-reference.md` complete
+- [x] Repository on GitHub and accessible to judges
 - [ ] Final deployment checked
-- [ ] Demo video recorded and accessible
+- [x] Demo video recorded and accessible
 - [ ] Owner prepared for judges' questions
 - [ ] Links submitted before the deadline
 
@@ -366,5 +366,7 @@ src/app/
 | 2026-12-15 | Email and Google sign-in | Owner's choice |
 | 2026-12-15 | Role-based access with one super admin | Owner's choice; only the super admin manages admins |
 | 2026-12-15 | Gmail app password for email | No domain, and Resend needs one to email other people |
+| 2026-12-15 | Gemini 3.5 Flash Lite | The newest Flash model was overloaded, and Lite answers in about a second |
+| 2026-12-15 | Run locally for judging | The owner's Vercel account is blocked by its usage limits |
 | 2026-12-15 | No automated tests | Owner's choice; features are checked by hand |
 | 2026-12-15 | Agent actions need confirmation | The user stays in control of what is saved or sent |

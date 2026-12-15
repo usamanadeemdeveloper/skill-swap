@@ -8,7 +8,7 @@ import { env } from "@/config/env";
 import { AppError } from "@/server/errors/app-error";
 import { logger } from "@/server/logger/logger";
 
-import { AI_MODELS, TASK_PROVIDERS, type AiProvider, type AiTask } from "./ai.constants";
+import { AI_LIMITS, AI_MODELS, TASK_PROVIDERS, type AiProvider, type AiTask } from "./ai.constants";
 
 type Model = ReturnType<ReturnType<typeof createGoogleGenerativeAI>>;
 
@@ -18,6 +18,14 @@ function createModel(provider: AiProvider): Model | null {
     return apiKey ? createGoogleGenerativeAI({ apiKey })(AI_MODELS.gemini) : null;
   }
   return env.GROQ_API_KEY ? createGroq({ apiKey: env.GROQ_API_KEY })(AI_MODELS.groq) : null;
+}
+
+/** A provider that hangs counts as a failed one. */
+function withTimeout<T>(request: PromiseLike<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("AI provider timed out")), AI_LIMITS.firstChoiceTimeoutMs);
+    request.then(resolve, reject).then(() => clearTimeout(timer));
+  });
 }
 
 /**
@@ -40,7 +48,7 @@ export function getModel(task: AiTask): Model {
     middleware: {
       wrapStream: async ({ doStream, params }) => {
         try {
-          return await doStream();
+          return await withTimeout(doStream());
         } catch (error) {
           if (params.abortSignal?.aborted) throw error;
           reportSwitch(error);
@@ -49,7 +57,7 @@ export function getModel(task: AiTask): Model {
       },
       wrapGenerate: async ({ doGenerate, params }) => {
         try {
-          return await doGenerate();
+          return await withTimeout(doGenerate());
         } catch (error) {
           if (params.abortSignal?.aborted) throw error;
           reportSwitch(error);
